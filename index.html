@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدليل التفاعلي المبسط — خدمات رصد الحضور والغياب في منصة مدرستي</title>
+  <meta name="description" content="شرح تفاعلي مبسط لدليلي وزارة التعليم لمديري المدارس في منصة مدرستي: رفع أعذار الغياب للأيام السابقة ورصد الحضور والغياب وقت الاختبارات." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --moe-deep: #003b4a;
+      --moe-primary: #0b6073;
+      --moe-teal: #0e8a7d;
+      --moe-soft: #e8f4f6;
+      --moe-soft-2: #f0f8f9;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #162a33;
+      --muted: #526770;
+      --border: #d7e3e7;
+      --amber-bg: #fff8e6;
+      --amber-border: #d99b26;
+      --amber-text: #7a5200;
+      --green-bg: #edf9f2;
+      --green-border: #1e8f56;
+      --green-text: #145b37;
+      --info-bg: #edf5fc;
+      --info-border: #2c7ab3;
+      --info-text: #194e74;
+      --danger-bg: #fdf1f1;
+      --danger-border: #c53b3b;
+      --danger-text: #7c1f1f;
+      --shadow-sm: 0 2px 10px rgba(0, 59, 74, 0.06);
+      --shadow-md: 0 10px 28px rgba(0, 59, 74, 0.10);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(14, 138, 125, 0.35), transparent 42%),
+        linear-gradient(135deg, #002d38 0%, #003b4a 52%, #0b6073 100%);
+      color: #fff;
+      padding: 36px 0 32px;
+      border-bottom: 4px solid var(--moe-teal);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      font-weight: 500;
+      color: #eef9fa;
+    }
+
+    .badge.highlight {
+      background: rgba(14, 138, 125, 0.42);
+      border-color: rgba(143, 237, 224, 0.45);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 780px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 15.5px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--moe-teal);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+    .btn-primary:hover { background: #0c7a6e; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--moe-primary);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--moe-soft-2); border-color: var(--moe-primary); }
+
+    /* Sticky Tab Bar */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 247, 249, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--moe-primary);
+      color: var(--moe-deep);
+    }
+
+    .tab-btn.active {
+      background: var(--moe-deep);
+      color: #fff;
+      border-color: var(--moe-deep);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--moe-soft);
+      color: var(--moe-deep);
+    }
+
+    .tab-btn.active .tab-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Main Content */
+    main {
+      padding: 26px 0 56px;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--moe-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--moe-primary);
+    }
+
+    .card .subtitle {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+    }
+
+    /* Summary Guide Cards */
+    .guide-summary {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--moe-primary);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-summary.teal { border-top-color: var(--moe-teal); }
+
+    .guide-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--moe-soft);
+      color: var(--moe-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .guide-summary ul {
+      margin: 0;
+      padding-right: 18px;
+      color: var(--text);
+      font-size: 14.5px;
+    }
+
+    .guide-summary li { margin-bottom: 6px; }
+
+    /* Callouts */
+    .callout {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border-right: 4px solid;
+      margin: 14px 0;
+      font-size: 14.5px;
+    }
+
+    .callout-icon {
+      font-size: 18px;
+      line-height: 1.4;
+      flex: 0 0 auto;
+    }
+
+    .callout.amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .callout.green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .callout.info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-text);
+    }
+
+    .callout.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    /* Breadcrumb path */
+    .path-box {
+      background: var(--moe-soft-2);
+      border: 1px dashed #9abec8;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .path-label {
+      font-weight: 700;
+      color: var(--moe-deep);
+      margin-left: 4px;
+    }
+
+    .crumb {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--moe-primary);
+    }
+
+    .crumb.final {
+      background: var(--moe-teal);
+      border-color: var(--moe-teal);
+      color: #fff;
+    }
+
+    .arrow { color: var(--muted); font-weight: 700; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: #fff;
+    }
+
+    th {
+      background: var(--moe-deep);
+      color: #fff;
+      padding: 11px 14px;
+      text-align: right;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: #f9fcfd; }
+
+    .badge-before {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fdecec;
+      color: #8f2323;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .badge-after {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #e6f7ee;
+      color: #145b37;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Numbered Steps */
+    .steps-list {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fbfdfe;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .step-item:hover {
+      border-color: var(--moe-primary);
+      background: #f3f9fb;
+    }
+
+    .step-num {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--moe-primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-num.teal { background: var(--moe-teal); }
+
+    .step-body strong { color: var(--moe-deep); }
+    .step-body span.opt {
+      display: inline-block;
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #eef2f5;
+      color: var(--muted);
+      margin-right: 6px;
+      font-weight: 600;
+    }
+    .step-body span.req {
+      display: inline-block;
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #fdecec;
+      color: #9e2727;
+      margin-right: 6px;
+      font-weight: 600;
+    }
+
+    /* Interactive Simulators */
+    .sim-box {
+      background: linear-gradient(180deg, #f3f9fb 0%, #ffffff 100%);
+      border: 1px solid #bcd4dc;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--moe-deep);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #b9cdd4;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--moe-teal);
+      box-shadow: 0 0 0 3px rgba(14, 138, 125, 0.15);
+    }
+
+    .timeline-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .slot-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .slot-card.exam { border-right: 4px solid var(--moe-primary); }
+    .slot-card.break { border-right: 4px solid var(--amber-border); background: #fffbf0; }
+    .slot-card.activity { border-right: 4px solid var(--moe-teal); background: #f2fbfa; }
+
+    .slot-title { font-weight: 700; font-size: 14px; color: var(--moe-deep); }
+    .slot-time { font-size: 15px; font-weight: 700; color: var(--moe-primary); direction: ltr; text-align: right; margin: 2px 0; }
+    .slot-note { font-size: 12.5px; color: var(--muted); }
+
+    /* Flowchart 4 steps */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 860px) {
+      .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .flow-grid { grid-template-columns: 1fr; }
+    }
+
+    .flow-step {
+      background: #fbfdfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .flow-step .f-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--moe-deep);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .flow-step h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--moe-deep);
+    }
+
+    .flow-step p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .flow-step .where {
+      margin-top: 8px;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--moe-soft);
+      color: var(--moe-primary);
+    }
+
+    /* Checklist */
+    .progress-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #e1ecef;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--moe-primary), var(--moe-teal));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .check-group { margin-bottom: 20px; }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item:hover { background: var(--moe-soft-2); border-color: #9ec0ca; }
+
+    .check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 3px;
+      accent-color: var(--moe-teal);
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .check-item.done {
+      background: var(--green-bg);
+      border-color: #9fd8b9;
+    }
+
+    .check-item.done .check-text {
+      text-decoration: line-through;
+      color: var(--green-text);
+    }
+
+    .check-text strong { display: block; font-size: 14.5px; color: var(--moe-deep); }
+    .check-text small { color: var(--muted); font-size: 13px; }
+
+    /* Stat strip */
+    .stat-card {
+      background: var(--moe-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card .val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--moe-deep);
+    }
+
+    .stat-card .lbl {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 18px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--moe-deep);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print */
+    @media print {
+      .tabs-wrap, .hero-actions, .sim-controls button, .toast, .no-print { display: none !important; }
+      .panel { display: block !important; page-break-inside: avoid; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="badge-row">
+          <span class="badge">وزارة التعليم — منصة مدرستي</span>
+          <span class="badge highlight">الإصدار ١٫٠</span>
+          <span class="badge">آخر تحديث: ٢٨ ديسمبر ٢٠٢٦م</span>
+        </div>
+      </div>
+      <h1>الدليل التفاعلي المبسط لخدمات رصد الحضور والغياب</h1>
+      <p>
+        ملخص تفسيري وعملي شامل لدليلي مديري المدارس في منصة مدرستي:
+        <strong>(1) رفع أعذار الغياب للأيام السابقة</strong> و
+        <strong>(2) رصد الحضور والغياب وقت الاختبارات</strong>، مع محاكيات تفاعلية وقائمة تحقق للمطلوب تنفيذه.
+      </p>
+      <div class="hero-actions no-print">
+        <button class="btn btn-primary" onclick="copyTelegramMessage()">نسخ رسالة تلقرام الجاهزة</button>
+        <button class="btn btn-ghost" onclick="switchTab('checklist')">الانتقال إلى قائمة المطلوب</button>
+        <button class="btn btn-ghost" onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap no-print" aria-label="أقسام الدليل">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
+          نظرة عامة سريعة
+        </button>
+        <button class="tab-btn" data-tab="excuses" onclick="switchTab('excuses')">
+          الدليل ١: رفع أعذار الأيام السابقة
+          <span class="tab-pill">٦ ص</span>
+        </button>
+        <button class="tab-btn" data-tab="exams" onclick="switchTab('exams')">
+          الدليل ٢: رصد الحضور وقت الاختبارات
+          <span class="tab-pill">١٠ ص</span>
+        </button>
+        <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist')">
+          المطلوب وقائمة التحقق
+          <span class="tab-pill" id="tabProgressPill">0/12</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="panel-overview" class="panel active">
+      <div class="card">
+        <h2>الخلاصة في دقيقة واحدة</h2>
+        <p class="subtitle">تصدّر عن الإدارة العامة لقنوات التعليم الإلكتروني والتعليم عن بعد تحديثان عمليان يخفّفان العبء على مدير المدرسة ولجنة الرصد:</p>
+
+        <div class="grid-2">
+          <article class="guide-summary">
+            <span class="guide-tag">الدليل الأول • رفع أعذار الغياب للأيام السابقة</span>
+            <h3>تعديل غياب يوم كامل بعذر دون رصد حصصه</h3>
+            <ul>
+              <li><strong>المشكلة السابقة:</strong> كان يلزم رصد حصص اليوم أولاً قبل رفع الغياب بعذر، فتبقى الحالة «غائب بدون عذر» في نور.</li>
+              <li><strong>التحديث الجديد:</strong> يرفع المدير (أو الدور المساند المخوّل) طلب غياب يوم/أيام بعذر مباشرة، فيتعدل في <strong>نور تلقائياً وفوراً</strong> إلى «غائب بعذر».</li>
+              <li><strong>شرط مهم:</strong> يعمل على مستوى <strong>اليوم الكامل</strong> لا الحصة، ويُطلب <strong>مبرر التأخير</strong> إلزامياً إذا تجاوزت المدة <strong>5 أيام</strong>.</li>
+            </ul>
+            <button class="btn btn-outline" onclick="switchTab('excuses')">افتح شرح الدليل الأول ←</button>
+          </article>
+
+          <article class="guide-summary teal">
+            <span class="guide-tag">الدليل الثاني • رصد الحضور والغياب وقت الاختبارات</span>
+            <h3>لجنة رصد مركزية بدور مساند دون انتظار المعلم</h3>
+            <ul>
+              <li><strong>الفكرة:</strong> يضبط المدير جدول الاختبارات في المنصة (فترات + راحة بدون رصد)، ويُشكّل لجنة رصد داخل المدرسة.</li>
+              <li><strong>التنفيذ التقني:</strong> ينشئ المدير دوراً مسانداً باسم <strong>«مسؤول رصد الغياب»</strong> ويسنده لأعضاء اللجنة.</li>
+              <li><strong>يوم الاختبار:</strong> يبدّل العضو دوره إلى «مسؤول رصد الغياب» ويرصد جميع الفصول من لوحة متابعة واحدة <strong>مباشرة</strong>.</li>
+            </ul>
+            <button class="btn btn-outline" onclick="switchTab('exams')">افتح شرح الدليل الثاني ←</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>أرقام وضوابط يجب الانتباه لها فوراً</h2>
+        <div class="grid-4">
+          <div class="stat-card">
+            <div class="val">5 ملفات / 2 MB</div>
+            <div class="lbl">الحد الأقصى لمرفقات العذر (PDF / PNG / JPG)</div>
+          </div>
+          <div class="stat-card">
+            <div class="val">بعد 5 أيام</div>
+            <div class="lbl">يصبح «مبرر التأخير» إلزامياً عند رفع العذر</div>
+          </div>
+          <div class="stat-card">
+            <div class="val">مستوى اليوم</div>
+            <div class="lbl">رفع الأعذار السابقة يعدّل اليوم الكامل لا الحصة</div>
+          </div>
+          <div class="stat-card">
+            <div class="val">الأيام القادمة فقط</div>
+            <div class="lbl">تعديل جدول الاختبارات لا يمس رصد الأيام الماضية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GUIDE 1 (EXCUSES) ==================== -->
+    <section id="panel-excuses" class="panel">
+      <div class="card">
+        <h2>الدليل الأول: رفع أعذار الغياب للأيام السابقة</h2>
+        <p class="subtitle">يرفع مدير المدرسة الغياب بعذر يوماً كاملاً للأيام السابقة <strong>دون رصد الحصص السابقة</strong>، فيعدّل النظام حالة غياب الطالب في نور من «غائب بدون عذر» إلى «غائب بعذر».</p>
+
+        <div class="callout info">
+          <span class="callout-icon">👤</span>
+          <div><strong>من ينفذها؟</strong> مدير المدرسة أو من لديه الصلاحية من الأدوار المساندة.</div>
+        </div>
+
+        <h3>الفرق قبل التحديث وبعده</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العنصر</th>
+                <th>قبل التحديث</th>
+                <th>بعد التحديث</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>رصد الحصص</strong></td>
+                <td><span class="badge-before">يلزم رصد حصص اليوم أولاً</span></td>
+                <td><span class="badge-after">لا يلزم رصد الحصص السابقة</span></td>
+              </tr>
+              <tr>
+                <td><strong>رفع الغياب بعذر</strong></td>
+                <td><span class="badge-before">بعد رصد الحصص فقط</span></td>
+                <td><span class="badge-after">مباشرة ليوم كامل أو عدة أيام، بدون رصد للحصص</span></td>
+              </tr>
+              <tr>
+                <td><strong>حالة اليوم في نور</strong></td>
+                <td><span class="badge-before">تبقى «غائب بدون عذر»</span></td>
+                <td><span class="badge-after">يعدّلها النظام تلقائياً إلى «غائب بعذر»</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>متى تُستخدم هذه الخدمة؟ ومسار الوصول</h2>
+        <div class="grid-3">
+          <div class="step-item">
+            <div class="step-num">١</div>
+            <div class="step-body">ألي يوم غياب سابق <strong>من بداية الفصل الدراسي</strong>.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">٢</div>
+            <div class="step-body">عند وجود <strong>عذر معتمد</strong> للطالب (مثل الإجازة المرضية بتقرير من منصة صحتي).</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">٣</div>
+            <div class="step-body">لتعديل حالة اليوم في نور من <strong>بدون عذر</strong> إلى <strong>بعذر</strong>.</div>
+          </div>
+        </div>
+
+        <div class="callout amber">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>تنبيه مهم (يوم كامل):</strong> الخدمة تعدّل حالة الغياب على <strong>مستوى اليوم</strong>، لا على مستوى الحصة.</div>
+        </div>
+
+        <h3>مسار الوصول في منصة مدرستي</h3>
+        <div class="path-box">
+          <span class="path-label">المسار الأساسي:</span>
+          <span class="crumb">تقرير متابعة رصد الحضور والغياب اليومي</span>
+          <span class="arrow">←</span>
+          <span class="crumb final">زر «طلب غياب يوم/أيام» (أعلى التقرير)</span>
+        </div>
+        <div class="path-box">
+          <span class="path-label">مسار آخر متاح:</span>
+          <span class="crumb">صفحة «متابعة غياب الفصل»</span>
+          <span class="arrow">←</span>
+          <span class="crumb final">نموذج طلب غياب يوم/أيام</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>تعبئة نموذج «طلب غياب يوم/أيام» خطوة بخطوة</h2>
+        <p class="subtitle">وفق مثال الدليل الرسمي (الطالب: محمد أحمد، السنة الثالثة فصل 11، الثلاثاء 19 ربيع الأول 1448هـ / 1 سبتمبر 2026م):</p>
+
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num">١</div><div class="step-body"><strong>الصف والفصل</strong> <span class="req">إلزامي</span> — اختر الصف والفصل (مثال: السنة الثالثة، فصل 11).</div></div>
+          <div class="step-item"><div class="step-num">٢</div><div class="step-body"><strong>اسم الطالب</strong> <span class="req">إلزامي</span> — اختر الطالب المعني (مثال: محمد أحمد).</div></div>
+          <div class="step-item"><div class="step-num">٣</div><div class="step-body"><strong>نوع الغياب</strong> <span class="req">إلزامي</span> — من لائحة الغياب المعتمدة (المادة ٣٢)، مثل «الإجازة المرضية».</div></div>
+          <div class="step-item"><div class="step-num">٤</div><div class="step-body"><strong>بداية الغياب ونهايته</strong> <span class="req">إلزامي</span> — حدد يوماً سابقاً واحداً أو عدة أيام (مثال: ١٤٤٨/٠٣/١٩).</div></div>
+          <div class="step-item"><div class="step-num">٥</div><div class="step-body"><strong>إرفاق التقرير / العذر</strong> <span class="req">إلزامي</span> — حتى <strong>5 ملفات</strong> بصيغة <strong>PDF أو PNG أو JPG</strong> وبحد أقصى <strong>2 ميجابايت</strong> للملف الواحد.</div></div>
+          <div class="step-item"><div class="step-num">٦</div><div class="step-body"><strong>سبب الغياب</strong> <span class="opt">اختياري</span> — نص توضيحي حتى 500 حرف (مثال: «إجازة مرضية حسب تقرير منصة صحتي»).</div></div>
+          <div class="step-item"><div class="step-num">٧</div><div class="step-body"><strong>تحديد الإقرار</strong> <span class="req">إلزامي</span> — تفعيل خيار: «أقر بأن العذر المرفق يطابق نوع الغياب المحدد في الطلب».</div></div>
+          <div class="step-item"><div class="step-num">٨</div><div class="step-body"><strong>الضغط على «رصد الغياب»</strong> — يُعتمد الطلب <strong>فوراً</strong> وينعكس تلقائياً في نور دون رصد حصص ذلك اليوم.</div></div>
+        </div>
+
+        <div class="callout amber">
+          <span class="callout-icon">🏥</span>
+          <div><strong>الإجازة المرضية:</strong> يجب إرفاق تقرير إجازة مرضية صادر من منصة <strong>صحتي</strong>.</div>
+        </div>
+
+        <!-- Interactive Delay Reason Checker -->
+        <div class="sim-box">
+          <h3>أداة سريعة: هل يلزمني كتابة «مبرر التأخير»؟</h3>
+          <p class="subtitle" style="margin-bottom: 10px;">مهلة المدير مفتوحة، لكن إذا تجاوزت المدة <strong>5 أيام</strong> من يوم الغياب، يصبح مبرر التأخير إلزامياً في النظام.</p>
+          <div class="sim-controls">
+            <div class="field">
+              <label for="absenceDate">تاريخ يوم الغياب</label>
+              <input type="date" id="absenceDate" oninput="checkDelayRule()" />
+            </div>
+            <div class="field">
+              <label for="submitDate">تاريخ رفع الطلب</label>
+              <input type="date" id="submitDate" oninput="checkDelayRule()" />
+            </div>
+          </div>
+          <div id="delayResult" class="callout info" style="margin: 0;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>جدول الضوابط والانعكاس على نظام نور</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>البند</th>
+                <th>الضابط المعتمد في الدليل</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>فترة الغياب</strong></td><td>يوم أو عدة أيام سابقة، يوماً كاملاً.</td></tr>
+              <tr><td><strong>نوع الغياب</strong></td><td>من أنواع الغياب المعتمدة في لائحة الغياب (المادة ٣٢).</td></tr>
+              <tr><td><strong>المرفق</strong></td><td>إلزامي: حتى ٥ ملفات بصيغة <code>PDF</code> أو <code>PNG</code> أو <code>JPG</code>، وبحد أقصى ٢ ميجابايت للملف.</td></tr>
+              <tr><td><strong>مهلة المدير</strong></td><td>مفتوحة، وبعد <strong>خمسة أيام</strong> من يوم الغياب يلزم <strong>مبرر التأخير</strong>.</td></tr>
+              <tr><td><strong>الطلبات المتداخلة</strong></td><td>لا يُسمح بطلب ثانٍ للفترة نفسها.</td></tr>
+              <tr><td><strong>الانعكاس على نور</strong></td><td>يُعتمد الطلب <strong>فوراً وتلقائياً</strong> بعد الضغط على «رصد الغياب»، ويتحول اليوم من «غائب بدون عذر» إلى «غائب بعذر» دون رصد الحصص.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GUIDE 2 (EXAMS) ==================== -->
+    <section id="panel-exams" class="panel">
+      <div class="card">
+        <h2>الدليل الثاني: رصد الحضور والغياب وقت الاختبارات</h2>
+        <p class="subtitle">يهيّئ مدير المدرسة المنصة لرصد الحضور والغياب في أيام الاختبارات: يضبط جدول الاختبارات، ويكلف لجنة رصد، ويسند لأعضائها دوراً مسانداً ليرصدوا الحضور في كل فترة اختبار.</p>
+
+        <div class="callout info">
+          <span class="callout-icon">👤</span>
+          <div><strong>من ينفذها؟</strong> مدير المدرسة، ويمكن إسناد جداول الفصول للأدوار المساندة بصلاحية <strong>«إدارة الفصول الدراسية»</strong>.</div>
+        </div>
+
+        <h3>الخطوات الأربع الأساسية</h3>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <span class="f-num">١</span>
+            <h4>ضبط جدول الاختبارات وإدخال الحصص</h4>
+            <p>النتيجة: جدول اختبارات معتمد في المنصة.</p>
+            <span class="where">الجداول والفصول</span>
+          </div>
+          <div class="flow-step">
+            <span class="f-num">٢</span>
+            <h4>إنشاء لجنة رصد الحضور والغياب</h4>
+            <p>النتيجة: لجنة رصد بالعدد الذي تحتاجه المدرسة.</p>
+            <span class="where">داخل المدرسة (خارج المنصة)</span>
+          </div>
+          <div class="flow-step">
+            <span class="f-num">٣</span>
+            <h4>إنشاء دور مساند «مسؤول رصد الغياب»</h4>
+            <p>النتيجة: دور مساند جاهز للإسناد.</p>
+            <span class="where">منسوبو المدرسة</span>
+          </div>
+          <div class="flow-step">
+            <span class="f-num">٤</span>
+            <h4>إسناد الدور لأعضاء لجنة الرصد</h4>
+            <p>النتيجة: أعضاء اللجنة يرصدون الحضور والغياب.</p>
+            <span class="where">الأدوار المساندة</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>الخطوة ١: ضبط إعدادات جدول الاختبارات + إدخال الحصص</h2>
+        <div class="path-box">
+          <span class="path-label">إعدادات الجدول:</span>
+          <span class="crumb">الجداول والفصول</span>
+          <span class="arrow">←</span>
+          <span class="crumb final">إعدادات الجدول الدراسي</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout info" style="margin: 8px 0;">
+            <span class="callout-icon">🕒</span>
+            <div><strong>الراحة حصة في الإعدادات:</strong> تُضاف الراحة كحصة في الجدول، <strong>ولا يُرصد فيها الحضور</strong>.</div>
+          </div>
+          <div class="callout amber" style="margin: 8px 0;">
+            <span class="callout-icon">🔒</span>
+            <div><strong>البيانات السابقة محفوظة:</strong> لا يتأثر رصد الأيام الماضية، والتغيير يُطبق على <strong>الأيام القادمة فقط</strong>.</div>
+          </div>
+        </div>
+
+        <!-- Interactive Schedule Simulator -->
+        <div class="sim-box">
+          <h3>محاكي إعدادات جدول الاختبارات (مضبوط افتراضياً على مثال الدليل الرسمي)</h3>
+          <p class="subtitle" style="margin-bottom: 10px;">جرّب تعديل القيم حسب حاجة مدرستك (حصة واحدة أو أكثر، يوم دراسي كامل أو فترات اختبار فقط):</p>
+          <div class="sim-controls">
+            <div class="field">
+              <label for="simStart">بداية اليوم الدراسي</label>
+              <input type="time" id="simStart" value="07:05" oninput="calcExamSchedule()" />
+            </div>
+            <div class="field">
+              <label for="simPeriods">عدد الحصص (فترات الاختبار)</label>
+              <input type="number" id="simPeriods" min="1" max="8" value="2" oninput="calcExamSchedule()" />
+            </div>
+            <div class="field">
+              <label for="simDuration">مدة الحصة (بالدقائق)</label>
+              <input type="number" id="simDuration" min="15" max="180" value="100" oninput="calcExamSchedule()" />
+            </div>
+            <div class="field">
+              <label for="simBreak">مدة حصة الراحة (بالدقائق)</label>
+              <input type="number" id="simBreak" min="0" max="60" value="30" oninput="calcExamSchedule()" />
+            </div>
+            <div class="field">
+              <label for="simActivity">مدة حصة النشاط (بالدقائق)</label>
+              <input type="number" id="simActivity" min="0" max="60" value="0" oninput="calcExamSchedule()" />
+            </div>
+            <div class="field">
+              <label for="simGap">الفرق بين الحصص (بالدقائق)</label>
+              <input type="number" id="simGap" min="0" max="15" value="1" oninput="calcExamSchedule()" />
+            </div>
+          </div>
+          <div id="scheduleSlots" class="timeline-slots"></div>
+          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-outline no-print" onclick="resetScheduleExample()">إعادة ضبط لمثال الدليل الرسمي (٧:٠٥ ص، فترتان، ١٠٠ د، راحة ٣٠ د)</button>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 20px;">الخطوة ١ (تابع): إدخال الحصص في الفصول</h3>
+        <div class="path-box">
+          <span class="path-label">المسار:</span>
+          <span class="crumb">الجداول والفصول</span>
+          <span class="arrow">←</span>
+          <span class="crumb">الفصول والبرامج الدراسية</span>
+          <span class="arrow">←</span>
+          <span class="crumb">الفصول المدرسية</span>
+          <span class="arrow">←</span>
+          <span class="crumb final">الجدول الدراسي</span>
+        </div>
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num teal">١</div><div class="step-body">اختر الفصل من <strong>«الفصول المدرسية»</strong> ثم <strong>«الجدول الدراسي»</strong>.</div></div>
+          <div class="step-item"><div class="step-num teal">٢</div><div class="step-body"><strong>الحصة الأولى:</strong> اختر مادة الاختبار لكل يوم (مثال الدليل: الأحد الرياضيات، الاثنين لغتي، الثلاثاء العلوم). <strong>ويظهر اسم المعلم تحت المادة تلقائياً.</strong></div></div>
+          <div class="step-item"><div class="step-num teal">٣</div><div class="step-body"><strong>الحصة الثانية:</strong> اختر <strong>«الراحة»</strong> بين فترتي الاختبار (ولا يُرصد فيها الحضور).</div></div>
+          <div class="step-item"><div class="step-num teal">٤</div><div class="step-body">اضغط <strong>حفظ</strong>، وكرر العملية لكل فصل. <em>(مهمة يمكن إسنادها للأدوار المساندة بصلاحية «إدارة الفصول الدراسية»).</em></div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اليوم (مثال الدليل)</th>
+                <th>فترة الاختبار الأولى (٧:٠٥ – ٨:٤٥ ص)</th>
+                <th>راحة (٨:٤٦ – ٩:١٦ ص)</th>
+                <th>فترة الاختبار الثانية (٩:١٧ – ١٠:٥٧ ص)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>الأحد</strong></td><td>الرياضيات</td><td>٣٠ دقيقة، بدون رصد</td><td>حسب جدول المدرسة</td></tr>
+              <tr><td><strong>الاثنين</strong></td><td>لغتي</td><td>٣٠ دقيقة، بدون رصد</td><td>حسب جدول المدرسة</td></tr>
+              <tr><td><strong>الثلاثاء</strong></td><td>العلوم</td><td>٣٠ دقيقة، بدون رصد</td><td>حسب جدول المدرسة</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>الخطوات ٢ و٣ و٤: اللجنة + الدور المساند + إسناد الصلاحية</h2>
+        <div class="grid-3">
+          <div class="step-item" style="flex-direction: column;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="step-num">٢</div>
+              <strong>تشكيل لجنة الرصد</strong>
+            </div>
+            <div class="step-body">
+              تُشكَّل داخل المدرسة <strong>(خارج المنصة)</strong> بتكليف من المدير، ويُوزَّع لكل عضو الفصول التي يرصدها.
+              <br /><small style="color:var(--muted);">مثال الدليل: أحمد (الأولى المشتركة)، خالد (الثانية)، ناصر (الثالثة). ويمكن تعديل التوزيع أو العدد حسب حاجة المدرسة.</small>
+            </div>
+          </div>
+
+          <div class="step-item" style="flex-direction: column;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="step-num">٣</div>
+              <strong>إنشاء دور «مسؤول رصد الغياب»</strong>
+            </div>
+            <div class="step-body">
+              المسار: <strong>منسوبو المدرسة ← الأدوار المساندة</strong>.<br />
+              أضف دوراً مسانداً باسم <strong>«مسؤول رصد الغياب»</strong>، واكتب وصف الدور، ثم احفظ.
+            </div>
+          </div>
+
+          <div class="step-item" style="flex-direction: column;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="step-num">٤</div>
+              <strong>إسناد الدور للأعضاء</strong>
+            </div>
+            <div class="step-body">
+              المسار: <strong>الأدوار المساندة ← خيارات دور «مسؤول رصد الغياب»</strong>.<br />
+              ابحث بالاسم أو رقم الهوية وحدد أعضاء اللجنة فتُضاف الصلاحية <strong>مباشرة</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="callout danger">
+          <span class="callout-icon">⛔</span>
+          <div><strong>تنبيه مهم (إلغاء الإسناد):</strong> إلغاء تحديد اسم العضو في شاشة تعيين الدور <strong>يسحب الصلاحية منه مباشرة</strong>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>يوم الاختبار: كيف يرصد عضو لجنة الرصد الحضور؟</h2>
+        <div class="path-box">
+          <span class="path-label">مسار عضو اللجنة:</span>
+          <span class="crumb">حساب العضو</span>
+          <span class="arrow">←</span>
+          <span class="crumb">استعراض المدرسة بدور</span>
+          <span class="arrow">←</span>
+          <span class="crumb">مسؤول رصد الغياب</span>
+          <span class="arrow">←</span>
+          <span class="crumb final">تقرير متابعة رصد الحضور والغياب اليومي</span>
+        </div>
+
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num teal">١</div><div class="step-body">من الصفحة الرئيسية، يختار عضو اللجنة من <strong>«استعراض المدرسة بدور»</strong> دور <strong>«مسؤول رصد الغياب»</strong> بدل «معلم».</div></div>
+          <div class="step-item"><div class="step-num teal">٢</div><div class="step-body">يدخل على <strong>«تقرير متابعة رصد الحضور والغياب اليومي»</strong>، فيرى ملخص اليوم (الحصص التي لم تُرصد، الطلاب الغائبون، نسبة الرصد) وحصص كل الفصول.</div></div>
+          <div class="step-item"><div class="step-num teal">٣</div><div class="step-body">يضغط زر <strong>«رصد الحضور»</strong> أمام الفصل ويرصد حضور الطلاب وغيابهم مباشرة.</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout info" style="margin: 8px 0;">
+            <span class="callout-icon">🔁</span>
+            <div><strong>العضو يبقى معلماً:</strong> يتنقل بكل مرونة بين دور «معلم» ودور «مسؤول رصد الغياب» حسب الحاجة.</div>
+          </div>
+          <div class="callout green" style="margin: 8px 0;">
+            <span class="callout-icon">✅</span>
+            <div><strong>من لوحة واحدة:</strong> أعضاء اللجنة يرصدون كل الفصول دون انتظار معلم الحصة.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CHECKLIST ==================== -->
+    <section id="panel-checklist" class="panel">
+      <div class="card">
+        <div class="progress-head">
+          <div>
+            <h2 style="margin-bottom: 2px;">المطلوب عملياً: قائمة التحقق التفاعلية</h2>
+            <p class="subtitle" style="margin: 0;">تُحفظ اختياراتك تلقائياً في المتصفح لتتابع الإنجاز خطوة بخطوة.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;" class="no-print">
+            <strong id="progressLabel" style="color:var(--moe-deep);">0% مكتمل</strong>
+            <button class="btn btn-outline" onclick="resetChecklist()">إعادة ضبط القائمة</button>
+          </div>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <div class="check-group">
+          <h3>أولاً: المطلوب لتفعيل «رفع أعذار الغياب للأيام السابقة»</h3>
+          <div id="list-excuses"></div>
+        </div>
+
+        <div class="check-group">
+          <h3>ثانياً: المطلوب لمدير المدرسة لتهيئة «رصد الاختبارات»</h3>
+          <div id="list-exams-admin"></div>
+        </div>
+
+        <div class="check-group">
+          <h3>ثالثاً: المطلوب من «عضو لجنة الرصد» يوم الاختبار</h3>
+          <div id="list-exams-member"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      مصدر المعلومات: أدلة المستخدم الرسمية لمديري المدارس في منصة مدرستي — الإدارة العامة لقنوات التعليم الإلكتروني والتعليم عن بعد (الإصدار ١٫٠ — ٢٨ ديسمبر ٢٠٢٦م).
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">تم النسخ بنجاح ✓</div>
+
+  <script>
+    const CHECKLIST_ITEMS = [
+      // Excuses
+      { id: 'ex1', group: 'list-excuses', title: 'الدخول إلى «تقرير متابعة رصد الحضور والغياب اليومي» (أو متابعة غياب الفصل)', desc: 'من حساب مدير المدرسة أو الدور المساند المخوّل.' },
+      { id: 'ex2', group: 'list-excuses', title: 'التأكد من جاهزية المرفقات المعتمدة بصيغة PDF أو PNG أو JPG', desc: 'بحد أقصى 5 ملفات و2 ميجابايت للملف، ومن منصة «صحتي» للإجازة المرضية.' },
+      { id: 'ex3', group: 'list-excuses', title: 'تحديد نوع الغياب من المادة 32 والفترة الصحيحة (دون تداخل مع طلب آخر)', desc: 'مع تجهيز «مبرر التأخير» إذا تجاوزت المدة 5 أيام من يوم الغياب.' },
+      { id: 'ex4', group: 'list-excuses', title: 'تفعيل الإقرار والضغط على «رصد الغياب»', desc: 'التأكد من انعكاس الحالة تلقائياً في نظام نور كـ«غائب بعذر» على مستوى اليوم.' },
+
+      // Exams admin
+      { id: 'ea1', group: 'list-exams-admin', title: 'ضبط «إعدادات الجدول الدراسي» لأيام الاختبارات القادمة', desc: 'بداية اليوم، عدد الفترات، مدة الحصة، مدة الراحة، النشاط، الفرق بين الحصص، وأيام الإجازة.' },
+      { id: 'ea2', group: 'list-exams-admin', title: 'إدخال مواد الاختبار وحصة الراحة لكل فصل وحفظ الجدول', desc: 'الجداول والفصول ← الفصول المدرسية ← الجدول الدراسي (المعلم يظهر تلقائياً).' },
+      { id: 'ea3', group: 'list-exams-admin', title: 'تشكيل لجنة رصد الحضور والغياب داخل المدرسة (خارج المنصة)', desc: 'تحديد أعضاء اللجنة وتوزيع الفصول على كل عضو حسب حاجة المدرسة.' },
+      { id: 'ea4', group: 'list-exams-admin', title: 'إنشاء دور مساند باسم «مسؤول رصد الغياب» مع وصف واضح للدور', desc: 'منسوبو المدرسة ← الأدوار المساندة.' },
+      { id: 'ea5', group: 'list-exams-admin', title: 'إسناد دور «مسؤول رصد الغياب» لأعضاء لجنة الرصد', desc: 'البحث بالاسم أو رقم الهوية وتحديد الأعضاء (تُضاف الصلاحية فوراً).' },
+
+      // Exams member
+      { id: 'em1', group: 'list-exams-member', title: 'التبديل إلى دور «مسؤول رصد الغياب» من الصفحة الرئيسية', desc: 'عبر خيار «استعراض المدرسة بدور» مع بقاء دور «معلم» متاحاً للتنقل.' },
+      { id: 'em2', group: 'list-exams-member', title: 'فتح «تقرير متابعة رصد الحضور والغياب اليومي»', desc: 'مراجعة ملخص اليوم والحصص التي لم تُرصد ونسبة الرصد.' },
+      { id: 'em3', group: 'list-exams-member', title: 'الضغط على «رصد الحضور» لكل فصل مسند له في كل فترة اختبار', desc: 'مباشرة من لوحة المتابعة دون انتظار معلم الحصة (ولا يُرصد في حصة الراحة).' }
+    ];
+
+    const STORAGE_KEY = 'madrasati_guides_checklist_v1';
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'panel-' + tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    // Delay calculator
+    function initDelayCalc() {
+      const today = new Date();
+      const sixDaysAgo = new Date(today);
+      sixDaysAgo.setDate(today.getDate() - 6);
+      const fmt = d => d.toISOString().split('T')[0];
+      document.getElementById('absenceDate').value = fmt(sixDaysAgo);
+      document.getElementById('submitDate').value = fmt(today);
+      checkDelayRule();
+    }
+
+    function checkDelayRule() {
+      const aVal = document.getElementById('absenceDate').value;
+      const sVal = document.getElementById('submitDate').value;
+      const box = document.getElementById('delayResult');
+      if (!aVal || !sVal) return;
+
+      const a = new Date(aVal + 'T00:00:00');
+      const s = new Date(sVal + 'T00:00:00');
+      const diffDays = Math.round((s - a) / (1000 * 60 * 60 * 24));
+
+      if (diffDays < 0) {
+        box.className = 'callout danger';
+        box.innerHTML = '<span class="callout-icon">⛔</span><div>تاريخ رفع الطلب قبل تاريخ الغياب! يرجى التأكد من التاريخين (الخدمة مخصصة للأيام السابقة).</div>';
+      } else if (diffDays > 5) {
+        box.className = 'callout amber';
+        box.innerHTML = `<span class="callout-icon">⚠️</span><div><strong>المدة: ${diffDays} أيام — يلزم إدخال «مبرر التأخير» (إلزامي).</strong><br>بما أن المدة تجاوزت 5 أيام من يوم الغياب، سيطلب منك النظام مبرر التأخير قبل إتمام «رصد الغياب»، علماً أن مهلة المدير مفتوحة.</div>`;
+      } else {
+        box.className = 'callout green';
+        box.innerHTML = `<span class="callout-icon">✅</span><div><strong>المدة: ${diffDays} أيام — لا يلزم مبرر التأخير.</strong><br>يمكنك إكمال الطلب مباشرة مع إرفاق العذر المعتمد وتفعيل الإقرار ثم الضغط على «رصد الغياب».</div>`;
+      }
+    }
+
+    // Schedule simulator
+    function formatArabicTime(totalMinutes) {
+      totalMinutes = ((totalMinutes % 1440) + 1440) % 1440;
+      const h24 = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      const period = h24 >= 12 ? 'م' : 'ص';
+      let h12 = h24 % 12;
+      if (h12 === 0) h12 = 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+    }
+
+    function calcExamSchedule() {
+      const startStr = document.getElementById('simStart').value || '07:05';
+      const [sh, sm] = startStr.split(':').map(Number);
+      let cursor = sh * 60 + sm;
+
+      const periods = Math.max(1, Math.min(8, Number(document.getElementById('simPeriods').value) || 1));
+      const duration = Math.max(1, Number(document.getElementById('simDuration').value) || 100);
+      const breakMin = Math.max(0, Number(document.getElementById('simBreak').value) || 0);
+      const activityMin = Math.max(0, Number(document.getElementById('simActivity').value) || 0);
+      const gap = Math.max(0, Number(document.getElementById('simGap').value) || 0);
+
+      const slots = [];
+      for (let i = 1; i <= periods; i++) {
+        const pStart = cursor;
+        const pEnd = pStart + duration;
+        slots.push({
+          type: 'exam',
+          title: `فترة الاختبار ${i}`,
+          time: `${formatArabicTime(pStart)} – ${formatArabicTime(pEnd)}`,
+          note: `${duration} دقيقة — يُرصد الحضور والغياب`
+        });
+        cursor = pEnd + gap;
+
+        if (i === 1 && breakMin > 0 && periods >= 2) {
+          const bStart = cursor;
+          const bEnd = bStart + breakMin;
+          slots.push({
+            type: 'break',
+            title: 'حصة الراحة',
+            time: `${formatArabicTime(bStart)} – ${formatArabicTime(bEnd)}`,
+            note: `${breakMin} دقيقة — لا يُرصد فيها الحضور`
+          });
+          cursor = bEnd + gap;
+        }
+      }
+
+      if (activityMin > 0) {
+        const aStart = cursor;
+        const aEnd = aStart + activityMin;
+        slots.push({
+          type: 'activity',
+          title: 'حصة النشاط',
+          time: `${formatArabicTime(aStart)} – ${formatArabicTime(aEnd)}`,
+          note: `${activityMin} دقيقة`
+        });
+      }
+
+      document.getElementById('scheduleSlots').innerHTML = slots.map(s => `
+        <div class="slot-card ${s.type}">
+          <div class="slot-title">${s.title}</div>
+          <div class="slot-time">${s.time}</div>
+          <div class="slot-note">${s.note}</div>
+        </div>
+      `).join('');
+    }
+
+    function resetScheduleExample() {
+      document.getElementById('simStart').value = '07:05';
+      document.getElementById('simPeriods').value = 2;
+      document.getElementById('simDuration').value = 100;
+      document.getElementById('simBreak').value = 30;
+      document.getElementById('simActivity').value = 0;
+      document.getElementById('simGap').value = 1;
+      calcExamSchedule();
+      showToast('تمت إعادة الضبط لمثال الدليل الرسمي');
+    }
+
+    // Checklist
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+      catch { return {}; }
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderChecklist() {
+      const state = loadState();
+      const groups = { 'list-excuses': '', 'list-exams-admin': '', 'list-exams-member': '' };
+      let done = 0;
+
+      CHECKLIST_ITEMS.forEach(item => {
+        const checked = !!state[item.id];
+        if (checked) done++;
+        groups[item.group] += `
+          <label class="check-item ${checked ? 'done' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}', this.checked)" />
+            <span class="check-text">
+              <strong>${item.title}</strong>
+              <small>${item.desc}</small>
+            </span>
+          </label>
+        `;
+      });
+
+      Object.keys(groups).forEach(k => {
+        document.getElementById(k).innerHTML = groups[k];
+      });
+
+      const total = CHECKLIST_ITEMS.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progressBarFill').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = `${pct}% مكتمل (${done}/${total})`;
+      document.getElementById('tabProgressPill').textContent = `${done}/${total}`;
+    }
+
+    function toggleCheck(id, val) {
+      const state = loadState();
+      state[id] = val;
+      saveState(state);
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderChecklist();
+      showToast('تمت إعادة ضبط قائمة التحقق');
+    }
+
+    function copyTelegramMessage() {
+      const pageUrl = window.location.href;
+      const msg = [
+        '📌 ملخص دليلي وزارة التعليم في منصة مدرستي (الإصدار ١٫٠ – ٢٨ ديسمبر ٢٠٢٦م)',
+        '— خدمات رصد الحضور والغياب لمديري المدارس —',
+        '',
+        '1️⃣ الدليل الأول: رفع أعذار الغياب للأيام السابقة',
+        '• الجديد: رفع الغياب بعذر ليوم كامل أو عدة أيام دون رصد الحصص السابقة، ويتعدل تلقائياً في «نور» من (غائب بدون عذر) إلى (غائب بعذر).',
+        '• المسار: تقرير متابعة رصد الحضور والغياب اليومي ← زر «طلب غياب يوم/أيام» (أو من صفحة متابعة غياب الفصل).',
+        '• الضوابط: على مستوى اليوم الكامل • المرفق إلزامي (حتى 5 ملفات PDF/PNG/JPG، بحد 2 ميجابايت للملف) • الإجازة المرضية من منصة «صحتي» • يلزم «مبرر التأخير» بعد مرور 5 أيام • يُمنع تداخل الطلبات.',
+        '',
+        '2️⃣ الدليل الثاني: رصد الحضور والغياب وقت الاختبارات',
+        '• المطلوب من مدير المدرسة (4 خطوات):',
+        '  1) ضبط «إعدادات الجدول الدراسي» (فترات + راحة لا يُرصد فيها؛ ولا يؤثر على الأيام الماضية) ثم إدخال حصص الاختبارات لكل فصل (المعلم يظهر تلقائياً).',
+        '  2) تشكيل لجنة رصد داخل المدرسة (خارج المنصة) وتوزيع الفصول عليها.',
+        '  3) إنشاء دور مساند باسم «مسؤول رصد الغياب» من: منسوبو المدرسة ← الأدوار المساندة.',
+        '  4) إسناد الدور لأعضاء اللجنة (إلغاء التحديد يسحب الصلاحية مباشرة).',
+        '• يوم الاختبار (عضو اللجنة): استعراض المدرسة بدور ← مسؤول رصد الغياب ← تقرير متابعة رصد الحضور والغياب اليومي ← رصد الحضور مباشرة دون انتظار معلم الحصة.',
+        '',
+        '🌐 الصفحة التفاعلية التفسيرية المبسطة (مع المحاكيات وقائمة التحقق):',
+        pageUrl
+      ].join('\n');
+
+      navigator.clipboard.writeText(msg).then(() => {
+        showToast('تم نسخ رسالة تلقرام الجاهزة ✓');
+      }).catch(() => {
+        showToast('تعذر النسخ التلقائي — يمكنك نسخ الرابط يدوياً');
+      });
+    }
+
+    initDelayCalc();
+    calcExamSchedule();
+    renderChecklist();
+  </script>
+</body>
+</html>
